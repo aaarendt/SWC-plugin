@@ -16,9 +16,9 @@ with different instructors.
 
 **Expected inputs:**
 - All episode `.md` files (for content and timing)
-- `workshop/plan.md` (for day arcs and facilitation buffer notes)
+- `outline/plan.md` (for day arcs and facilitation buffer notes)
 - `workshop-personas.md` if available (for anticipated learner backgrounds and concerns)
-- `workshop/cut-topics.md` (so instructors know what questions to expect about
+- `outline/cut-topics.md` (so instructors know what questions to expect about
   topics that aren't covered, and how to redirect to Part 2 where applicable)
 
 **Expected output:** An `instructor-guide.md` file covering:

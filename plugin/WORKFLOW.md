@@ -11,7 +11,7 @@ that feed the next.
 ```
 Stage 0  swc-workshop-personas    Define your audience
 Stage 1  swc-event-orchestrator   Design the schedule
-          ↓ iterate on workshop/   Refine before scaffolding
+          ↓ iterate on outline/    Refine before scaffolding
 Stage 2  swc-repo-scaffold        Generate the lesson repo
 Stage 3  [content writing]        Write episode content
 Stage 4  swc-episode-review       Review each episode individually
@@ -49,10 +49,10 @@ from defaulting to generic examples.
 
 ### Step 1a — Create your config
 
-If you don't have a `workshop-config.yaml`, invoke the skill and it will generate
+If you don't have a `outline/workshop-config.yaml`, invoke the skill and it will generate
 a starter config with all topics pre-selected. Edit the config before proceeding:
 
-1. Open `workshop-config.yaml`
+1. Open `outline/workshop-config.yaml`
 2. Fill in `event.purpose.summary`, `series_context`, and `out_of_scope` — this
    is the most important input; it drives backward design
 3. Review `topics.include` and remove topics you don't want to teach
@@ -67,9 +67,9 @@ The config schema is documented in:
 Invoke `/swc-event-orchestrator`. The skill will confirm your config parameters
 before writing anything.
 
-**Output written to `workshop/`:**
+**Output written to `outline/`:**
 ```
-workshop/
+outline/
   plan.md              — quick-view schedule table + day-by-day detail
   cut-topics.md        — every cut topic with explicit reason
   episodes/
@@ -90,8 +90,8 @@ Things to review and adjust:
 - Episode durations — do the time estimates feel right for your pacing?
 - Cut topics — anything in `cut-topics.md` that should actually be included?
 
-Iterate by editing `workshop/episodes/*.md` and `workshop/plan.md` directly, or
-re-run the orchestrator with an updated `workshop-config.yaml`.
+Iterate by editing `outline/episodes/*.md` and `outline/plan.md` directly, or
+re-run the orchestrator with an updated `outline/workshop-config.yaml`.
 
 **Reference:** `skills/swc-event-orchestrator/SKILL.md`
 
@@ -106,8 +106,8 @@ repository — all episode files with correct frontmatter, section stubs, and
 placeholder content; config files for the target format; README; index.
 
 **Inputs:**
-- `workshop/episodes/*.md` (episode briefs from Stage 1)
-- `workshop/plan.md`
+- `outline/episodes/*.md` (episode briefs from Stage 1)
+- `outline/plan.md`
 - Target format: Workbench or Jupyter Book 2.0
 
 **Output:** A complete lesson repo directory, ready for content to be written into.
@@ -158,7 +158,7 @@ prerequisite references to content that was cut.
 
 This is the only review pass that sees the whole workshop at once.
 
-**Output:** `workshop/narrative-review.md` with flagged issues and suggested fixes.
+**Output:** `outline/narrative-review.md` with flagged issues and suggested fixes.
 
 **Reference:** `skills/swc-narrative-review/SKILL.md`
 
@@ -211,11 +211,11 @@ Renders the final lesson site in the target format (Jupyter Book 2.0 or Workbenc
 | Stage | Skill | Key output |
 |---|---|---|
 | 0 | swc-workshop-personas | `workshop-personas.md` |
-| 1 | swc-event-orchestrator | `workshop/plan.md`, `workshop/episodes/`, `workshop/cut-topics.md` |
+| 1 | swc-event-orchestrator | `outline/plan.md`, `outline/episodes/`, `outline/cut-topics.md` |
 | 2 | swc-repo-scaffold | Full lesson repo with scaffolded episode files |
 | 3 | *(content writing)* | Episode narrative, exercises, solutions |
 | 4 | swc-episode-review | Per-episode review notes |
-| 5 | swc-narrative-review | `workshop/narrative-review.md` |
+| 5 | swc-narrative-review | `outline/narrative-review.md` |
 | 6 | swc-equity-review | Equity review notes |
 | 7 | swc-digital-accessibility-review | Accessibility review notes |
 | 8 | swc-instructor-guide | `instructor-guide.md` |
@@ -227,11 +227,11 @@ Renders the final lesson site in the target format (Jupyter Book 2.0 or Workbenc
 
 | File | Purpose |
 |---|---|
-| `workshop-config.yaml` | Curriculum developer's primary input to the orchestrator |
+| `outline/workshop-config.yaml` | Curriculum developer's primary input to the orchestrator |
 | `workshop-personas.md` | Audience profiles that inform content and domain examples |
-| `workshop/plan.md` | Schedule, time budget, prerequisite chain |
-| `workshop/cut-topics.md` | Institutional memory — every cut topic with its reason |
+| `outline/plan.md` | Schedule, time budget, prerequisite chain |
+| `outline/cut-topics.md` | Institutional memory — every cut topic with its reason |
 | `skills/swc-event-orchestrator/episode-brief-schema.md` | Schema for episode brief files |
-| `skills/swc-event-orchestrator/workshop-config-schema.md` | Schema for `workshop-config.yaml` |
+| `skills/swc-event-orchestrator/workshop-config-schema.md` | Schema for `outline/workshop-config.yaml` |
 | `skills/blooms-verbs.md` | Bloom's Revised Taxonomy verb list for writing objectives |
 | `topic-inventory.md` | Full curriculum topic landscape (source material) |
