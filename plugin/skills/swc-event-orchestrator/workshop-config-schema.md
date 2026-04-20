@@ -43,14 +43,14 @@ A `###` section slug (e.g., `rag`, `context-engineering`) used in `exclude` or
 ## Full Annotated Example
 
 ```yaml
-# workshop-config.yaml — place in project root before invoking /swc-event-orchestrator
+# outline/workshop-config.yaml — place in outline/ before invoking /swc-event-orchestrator
 
 event:
   days: 5                  # required; total event duration in days
   hours_per_day: 6         # required; scheduled hours per day (including breaks)
   audience: beginner       # required; beginner | intermediate | mixed
   capstone: false          # optional; default false
-  topic_inventory: topic-inventory.md  # optional; default "topic-inventory.md"
+  topic_inventory: outline/topic-inventory.md  # optional; default "outline/topic-inventory.md"
   breaks:                  # optional; defaults: morning 30, lunch 60, afternoon 30
     morning: 30            # mid-morning break in minutes
     lunch: 60              # midday break in minutes; set to 0 automatically if hours_per_day ≤ 4
@@ -126,7 +126,7 @@ entry_requirements:
 | `event.hours_per_day` | yes | integer | Scheduled hours per day, including breaks |
 | `event.audience` | yes | enum | `beginner` \| `intermediate` \| `mixed` |
 | `event.capstone` | no | boolean | Default `false` |
-| `event.topic_inventory` | no | path | Default `topic-inventory.md` |
+| `event.topic_inventory` | no | path | Default `outline/topic-inventory.md` |
 | `event.breaks.morning` | no | integer (min) | Default `30`; mid-morning break |
 | `event.breaks.lunch` | no | integer (min) | Default `60`; set to `0` automatically if `hours_per_day` ≤ 4 |
 | `event.breaks.afternoon` | no | integer (min) | Default `30`; mid-afternoon break |
@@ -167,7 +167,7 @@ and report the unrecognized term.
 | Episode **builds on** an assumed skill | Teaching time reduced ~25%; setup scaffolding removed from episode brief |
 | Skill listed in `not_assumed` | Related episodes flagged for increased time; `plan.md` notes required setup time |
 
-All entry-requirement-driven decisions are recorded in `workshop/plan.md` under
+All entry-requirement-driven decisions are recorded in `outline/plan.md` under
 an "Entry Requirements" section for facilitator review.
 
 ---
@@ -211,7 +211,7 @@ usable_per_day = (4 × 60) − 60 = 180 min
 total = 180 × 1 = 180 min (3 hours)
 ```
 
-The full calculation is printed in `workshop/plan.md` so facilitators can verify.
+The full calculation is printed in `outline/plan.md` so facilitators can verify.
 
 ---
 

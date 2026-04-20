@@ -13,12 +13,12 @@ episode 9; a Day 4 callback to a Day 1 concept that was actually cut; an implici
 assumption in episode 7 that relies on episode 10 content.
 
 **Expected inputs:**
-- All episode `.md` files in `workshop/episodes/` (or the scaffolded repo equivalent)
-- `workshop/plan.md` for the prerequisite chain and day arcs
+- All episode `.md` files in `outline/episodes/` (or the scaffolded repo equivalent)
+- `outline/plan.md` for the prerequisite chain and day arcs
 - `workshop-personas.md` if available (checks that domain language is consistent
   across episodes, not just within them)
 
-**Expected output:** A `workshop/narrative-review.md` report identifying:
+**Expected output:** A `outline/narrative-review.md` report identifying:
 - Terminology inconsistencies across episodes
 - Broken or missing cross-episode callbacks and foreshadowing
 - Days where the arc feels incoherent across episodes

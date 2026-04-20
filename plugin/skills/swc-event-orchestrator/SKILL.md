@@ -11,9 +11,9 @@ Its output feeds directly into `swc-repo-scaffold`.
 
 ## Section 2 — Input Parameter Collection
 
-On invocation, check for `workshop-config.yaml` in the project root.
+On invocation, check for `outline/workshop-config.yaml`.
 
-### If `workshop-config.yaml` IS found:
+### If `outline/workshop-config.yaml` IS found:
 
 1. Read and parse the file
 2. Display a confirmation summary to the user:
@@ -36,12 +36,12 @@ Proceed? (yes / no / show full topic list)
 
 3. Wait for confirmation before writing any files.
 
-### If `workshop-config.yaml` is NOT found:
+### If `outline/workshop-config.yaml` is NOT found:
 
 1. Inform the user:
 
 ```
-No workshop-config.yaml found in the project root.
+No outline/workshop-config.yaml found.
 
 I'll collect your event parameters now, then generate a starter config
 with all available topics listed. You can edit the config to select the
@@ -54,10 +54,10 @@ topics you want, then re-invoke /swc-event-orchestrator to generate the plan.
    - `audience` — `beginner` | `intermediate` | `mixed` (required)
    - `capstone` — yes/no (optional; default no)
 
-3. Read `topic-inventory.md` and derive every `####` slug using the slug derivation
+3. Read `outline/topic-inventory.md` and derive every `####` slug using the slug derivation
    rule in `workshop-config-schema.md`.
 
-4. Write `workshop-config.yaml` to the project root with:
+4. Write `outline/workshop-config.yaml` with:
    - The collected event parameters
    - Default break values (morning: 30, lunch: 60, afternoon: 30)
    - Every `####` slug listed under `topics.include` (all selected by default)
@@ -67,10 +67,10 @@ topics you want, then re-invoke /swc-event-orchestrator to generate the plan.
 5. Stop and instruct the user:
 
 ```
-I've written workshop-config.yaml with all [N] available topics pre-selected.
+I've written outline/workshop-config.yaml with all [N] available topics pre-selected.
 
 Next steps:
-  1. Open workshop-config.yaml and review the topic list
+  1. Open outline/workshop-config.yaml and review the topic list
   2. Move topics you want to cut to the 'exclude' list
   3. Move cutting-edge topics you want mentioned (but not taught) to 'mention_only'
   4. Set your entry_requirements.assumed and entry_requirements.not_assumed
@@ -91,8 +91,8 @@ Execute these steps in order after the user confirms the config in Section 2.
 
 ### Step 1: Read Source Material
 
-- Read `workshop-config.yaml`
-- Read the topic inventory at the path in `event.topic_inventory` (default: `topic-inventory.md`)
+- Read `outline/workshop-config.yaml`
+- Read the topic inventory at the path in `event.topic_inventory` (default: `outline/topic-inventory.md`)
 - Read `plugin/skills/blooms-verbs.md` — Bloom's Revised Taxonomy verb list
 - Read `plugin/skills/swc-event-orchestrator/episode-brief-schema.md` — output format
 - Read `plugin/skills/swc-event-orchestrator/workshop-config-schema.md` — slug rules and entry requirements vocabulary
@@ -105,7 +105,7 @@ Execute these steps in order after the user confirms the config in Section 2.
 - Check every slug in `topics.include`, `topics.exclude`, and `topics.mention_only`
   against both lists
 - If any slug is unrecognized: **halt**, report the unrecognized slugs, suggest
-  the closest valid match for each, and ask the user to correct `workshop-config.yaml`
+  the closest valid match for each, and ask the user to correct `outline/workshop-config.yaml`
   before proceeding
 - If `topics.include` is absent: treat all `####` slugs not in `exclude` or
   `mention_only` as candidates
@@ -118,7 +118,7 @@ Execute these steps in order after the user confirms the config in Section 2.
 - `daily_breaks = morning + lunch + afternoon`
 - `usable_per_day = (hours_per_day × 60) − daily_breaks`
 - `total_usable_minutes = usable_per_day × days`
-- Record this calculation; it will appear verbatim in `workshop/plan.md`
+- Record this calculation; it will appear verbatim in `outline/plan.md`
 
 Default episode duration estimates (adjust in step 3 based on entry requirements):
 - Concept episode (primarily lecture/discussion): 45 min teaching + 15 min exercises = 60 min
@@ -138,10 +138,10 @@ For each value in `entry_requirements.not_assumed`:
 - Validate against the controlled vocabulary in `workshop-config-schema.md`
 - If unrecognized: **halt**, report the term, list the valid vocabulary, ask for correction
 - Identify related episodes → increase their time estimate; add a setup-time note
-  to be recorded in `workshop/plan.md`
+  to be recorded in `outline/plan.md`
 
 Record all entry-requirement-driven changes (demotions, time adjustments, setup flags)
-in a log — this becomes the "Entry Requirements" section of `workshop/plan.md`.
+in a log — this becomes the "Entry Requirements" section of `outline/plan.md`.
 
 ### Step 4: Apply Config Selections
 
@@ -175,7 +175,7 @@ Before selecting episodes, apply `event.purpose.out_of_scope` if present:
 - Record these cuts separately in `cut-topics.md` so the cut list is self-documenting
   for series planning
 
-If `event.purpose.series_context` is present: note it in `workshop/plan.md` under
+If `event.purpose.series_context` is present: note it in `outline/plan.md` under
 Event Parameters so facilitators understand the broader series framing.
 
 Then select from the remaining candidate pool:
@@ -193,7 +193,7 @@ Then select from the remaining candidate pool:
 For each selected episode, identify what prerequisite knowledge it assumes:
 - Is that prerequisite another selected episode? → record the dependency
 - Is it an entry requirement in `entry_requirements.assumed`? → record as satisfied
-- Is it neither? → flag as a prerequisite gap in `workshop/plan.md` under
+- Is it neither? → flag as a prerequisite gap in `outline/plan.md` under
   "Sequencing Conflicts"; **do not silently reorder or add episodes to patch the gap**
 
 The prerequisite chain must have no unresolved gaps. Every gap must be explicitly
@@ -205,7 +205,7 @@ Arrange selected episodes into a day-by-day schedule:
 - Each day must have a coherent arc: **opening concept → applied practice → synthesis**
 - No day should be a flat list of unrelated topics
 - Morning slots favour concept-heavy episodes; afternoon slots favour applied/hands-on
-- Flag any sequencing conflict explicitly in `workshop/plan.md` — do not silently resolve
+- Flag any sequencing conflict explicitly in `outline/plan.md` — do not silently resolve
 
 ### Step 9: Capstone (if `event.capstone: true`)
 
@@ -213,36 +213,37 @@ Arrange selected episodes into a day-by-day schedule:
   require learners to apply the full set of skills taught?
 - Identify which selected episodes are required for the capstone
 - Verify all capstone prerequisite threads are present in the selected episode set
-- If any thread is missing: flag explicitly in `workshop/plan.md`; do not silently
+- If any thread is missing: flag explicitly in `outline/plan.md`; do not silently
   add extra episodes to compensate
 
 ### Step 10: Write Output Files
 
-Create the `workshop/` directory if it does not exist. If it already exists,
+Create the `outline/` directory if it does not exist. If it already exists,
 overwrite its contents — do not merge with prior output.
 
 Write the following files (see Section 4 for full specifications):
-- `workshop/plan.md`
-- `workshop/episodes/NN-<label>.md` — one file per selected episode, zero-padded
-- `workshop/cut-topics.md`
+- `outline/plan.md`
+- `outline/episodes/NN-<label>.md` — one file per selected episode, zero-padded
+- `outline/cut-topics.md`
 
 After writing, confirm to the user:
 
 ```
-Workshop plan written to workshop/
+Outline written to outline/
 
-  workshop/plan.md             — day-by-day schedule and metadata
-  workshop/cut-topics.md       — [N] cut topics with reasons
-  workshop/episodes/           — [N] episode briefs
+  outline/plan.md              — day-by-day schedule and metadata
+  outline/cut-topics.md        — [N] cut topics with reasons
+  outline/episodes/            — [N] episode briefs
 
-Next step: invoke /swc-repo-scaffold for each episode to generate content scaffolding.
+Review the episode briefs in outline/episodes/ and iterate as needed.
+When the outline is finalised, invoke /swc-repo-scaffold to generate the lesson repo.
 ```
 
 ---
 
 ## Section 4 — Output File Specifications
 
-### `workshop/plan.md`
+### `outline/plan.md`
 
 Must contain the following sections in order:
 
@@ -293,7 +294,7 @@ Explicit description of any conflict found in step 8.
 - Required thread list (episode titles)
 - Any missing threads flagged with ⚠
 
-### `workshop/cut-topics.md`
+### `outline/cut-topics.md`
 
 Table listing every `####` topic from the inventory that was NOT selected:
 
@@ -313,7 +314,7 @@ Valid reason values:
 
 **Every `####` topic not in the schedule must appear in this table.** No exceptions.
 
-### Episode Brief Files (`workshop/episodes/NN-<label>.md`)
+### Episode Brief Files (`outline/episodes/NN-<label>.md`)
 
 - Filename: `NN-<label>.md` where `NN` is a zero-padded two-digit sequence number
   matching the episode's position in the schedule (01, 02, 03 ...)
@@ -337,24 +338,24 @@ Valid reason values:
 
 - **Unrecognized slug in config:** Halt before writing any files. Report each
   unrecognized slug with the closest valid match derived from the current inventory.
-  Ask the user to correct `workshop-config.yaml`.
+  Ask the user to correct `outline/workshop-config.yaml`.
 
 - **Unrecognized entry requirement value:** Halt before writing any files. Report
   the unrecognized term and list the full controlled vocabulary from
   `workshop-config-schema.md`.
 
 - **Prerequisite gap:** Do NOT silently reorder episodes or add extra episodes.
-  Flag the gap explicitly in `workshop/plan.md` under "Prerequisite Chain" and
+  Flag the gap explicitly in `outline/plan.md` under "Prerequisite Chain" and
   proceed with writing all other output.
 
 - **Cutting-edge topic in `topics.include`:** Include it. Label it
-  `stability_tier: cutting-edge` in the episode brief. Add a note in `workshop/plan.md`
+  `stability_tier: cutting-edge` in the episode brief. Add a note in `outline/plan.md`
   that this topic is explicitly included despite its stability tier.
 
 - **`mixed` audience:** Select topics and write objectives at beginner level.
   Note intermediate extensions in the episode brief `description` field.
 
-- **`workshop/` already exists:** Overwrite all files. Do not merge or append.
+- **`outline/` already exists:** Overwrite all files. Do not merge or append.
 
 - **`topics.include` absent from config:** Treat all `####` slugs not in `exclude`
   or `mention_only` as candidates; stability filter (step 5) then narrows the pool.
