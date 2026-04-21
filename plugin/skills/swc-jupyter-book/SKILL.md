@@ -170,8 +170,6 @@ See https://carpentries.github.io/sandpaper-docs/ for full installation docs.
 
 ### Success Message — Jupyter Book 2.0 with pixi
 
-Compute the absolute path to `_build/html/index.html` and format as a `file://` URL.
-
 ```
 ✓ Lesson site built successfully.
 
@@ -179,15 +177,14 @@ Format:      Jupyter Book 2.0
 Environment: pixi
 Output:      _build/html/
 
-Preview: file://[absolute path to _build/html/index.html]
-
-To start a local preview server, run:
+To preview the site, start the local server:
   pixi run preview
+
+The site will be available at http://localhost:3000
+(Note: Opening _build/html/index.html directly in a browser will not work correctly)
 ```
 
 ### Success Message — Jupyter Book 2.0 without pixi
-
-Compute the absolute path to `_build/html/index.html` and format as a `file://` URL.
 
 ```
 ✓ Lesson site built successfully.
@@ -196,10 +193,11 @@ Format:      Jupyter Book 2.0
 Environment: system myst
 Output:      _build/html/
 
-Preview: file://[absolute path to _build/html/index.html]
-
-To start a local preview server, run:
+To preview the site, start the local server:
   myst start
+
+The site will be available at http://localhost:3000
+(Note: Opening _build/html/index.html directly in a browser will not work correctly)
 ```
 
 ### Success Message — Workbench
