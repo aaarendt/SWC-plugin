@@ -139,6 +139,10 @@ Write the following files to the project root:
 - `NOTES.md` — Cut topics for instructor reference. If `outline/cut-topics.md` exists,
   reproduce its table verbatim. If absent, write the "not found" placeholder. See Section 4.
 
+**Jupyter Book 2.0 only** — additionally write:
+- `pixi.toml` — starter Python environment file with mystmd pre-installed and a
+  commented block for lesson-specific dependencies. See Section 4.
+
 **Workbench only** — additionally write:
 - `instructors/introduction.md` — placeholder instructor notes file
 - `learners/setup.md` — placeholder setup instructions file
@@ -160,6 +164,7 @@ Lesson repo scaffolded in the project root.
   ├── index.md
   ├── README.md
   ├── NOTES.md
+  ├── pixi.toml              ← Jupyter Book 2.0 only
   └── outline/   ← orchestrator output (unchanged)
 [Workbench only, also:]
   ├── instructors/
@@ -421,6 +426,33 @@ If `outline/cut-topics.md` was not found, write instead:
 <!-- No cut topics were recorded. outline/cut-topics.md was not found. -->
 ```
 
+### `pixi.toml` (Jupyter Book 2.0 only)
+
+Derive `name` from `lesson_title`: lowercase, replace spaces and special characters
+with hyphens, collapse consecutive hyphens. Example: "Intro to AI Tools" → `intro-to-ai-tools`.
+
+```toml
+[project]
+name = "[lesson-title-slug]"
+version = "0.1.0"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+[dependencies]
+python = ">=3.11"
+mystmd = "*"
+# Add lesson-specific Python dependencies here as you write episode content, e.g.:
+# numpy = "*"
+# pandas = "*"
+# matplotlib = "*"
+
+[tasks]
+build = "myst build --html"
+preview = "myst start"
+```
+
+---
+
 ### Workbench Placeholder Files
 
 **`instructors/introduction.md`:**
@@ -458,6 +490,14 @@ If `outline/cut-topics.md` was not found, write instead:
   ```
   ⚠ episodes/ already exists in the project root. Rerunning will overwrite all episode
     files. Any content written since the last scaffold run will be lost.
+  ```
+
+- **`pixi.toml` already exists on rerun (Jupyter Book 2.0):** The user may have added
+  lesson-specific dependencies to `pixi.toml` since the last scaffold run. Do NOT
+  overwrite it. Print instead:
+  ```
+  ⚠ pixi.toml already exists and was not overwritten.
+    To regenerate it, delete pixi.toml and rerun /swc-repo-scaffold.
   ```
 
 - **`outline/cut-topics.md` not found:** Write `NOTES.md` with the "not found" placeholder
