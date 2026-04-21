@@ -4,10 +4,10 @@ This document defines the canonical structure for episode brief files produced b
 `swc-event-orchestrator` and consumed by `swc-repo-scaffold`. Every field listed
 here must be present in every episode brief file unless marked optional.
 
-The format is compatible with both The Carpentries Workbench and Jupyter Book 2.0 / MyST
-Markdown. Pedagogical metadata (`teaching`, `exercises`, `objectives`, `questions`,
-`keypoints`) appears at the top level to comply with MyST's frontmatter validation rules.
-Scheduling and metadata fields remain in the `options` block.
+The format uses Jupyter Book 2.0 / MyST Markdown. Pedagogical metadata (`teaching`,
+`exercises`, `objectives`, `questions`, `keypoints`) appears at the top level to comply
+with MyST's frontmatter validation rules. Scheduling and metadata fields remain in the
+`options` block.
 
 ---
 
@@ -106,24 +106,26 @@ appreciate, be aware of, become familiar with, gain knowledge of, be exposed to.
 
 ## Body Structure
 
-After the YAML frontmatter, the episode brief body uses fenced divs compatible with
-both SWC Workbench and MyST Markdown. The content placeholder is filled by
-`swc-repo-scaffold`.
+After the YAML frontmatter, the episode brief body uses MyST admonition syntax.
+The content placeholder is filled by `swc-repo-scaffold`.
 
 ```markdown
-:::::: questions
+:::{admonition} Questions
+:class: questions
 - [from questions field]
-::::::
+:::
 
-:::::: objectives
+:::{admonition} Objectives  
+:class: objectives
 - [from objectives field]
-::::::
+:::
 
 <!-- Episode content placeholder — filled by swc-repo-scaffold -->
 
-:::::: keypoints
+:::{admonition} Key Points
+:class: keypoints
 - [from keypoints field]
-::::::
+:::
 ```
 
 ---
@@ -164,22 +166,25 @@ options:
   stability_tier: "stabilizing"
 ---
 
-:::::: questions
+:::{admonition} Questions
+:class: questions
 - How do you know if AI-generated code is actually correct?
 - What should you check before committing code an AI wrote?
-::::::
+:::
 
-:::::: objectives
+:::{admonition} Objectives
+:class: objectives
 - Apply the evaluate-iterate loop to review AI-generated code for correctness
 - Write tests for a function produced by an AI coding assistant
 - Use git diffs to understand what the AI changed between iterations
-::::::
+:::
 
 <!-- Episode content placeholder — filled by swc-repo-scaffold -->
 
-:::::: keypoints
+:::{admonition} Key Points
+:class: keypoints
 - Your scientific judgment is the quality gate, not the AI's confidence
 - Test AI code because you don't know where it cut corners
 - Git diffs are your audit trail for AI-assisted changes
-::::::
+:::
 ```
