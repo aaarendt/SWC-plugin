@@ -2,27 +2,19 @@
 
 **Trigger:** This skill runs when the user invokes `/swc-jupyter-book`.
 
-**Purpose:** Renders the final lesson site in one command by detecting the configured
-build format (Jupyter Book 2.0 or Workbench), verifying required tools are installed,
-and running the appropriate build command. This is Stage 9 of the workshop development
-pipeline — the final step after all episode content has been written and reviewed.
+**Purpose:** Renders the final Jupyter Book 2.0 lesson site in one command by verifying
+required tools are installed and running the build command. This is Stage 9 of the workshop
+development pipeline — the final step after all episode content has been written and reviewed.
 
-**Guard check:** On invocation, check for `myst.yml` AND `config.yaml` in the project root.
+**Guard check:** On invocation, check for `myst.yml` in the project root.
 
-- If **both** found: halt and print:
+- If **not found**: halt and print:
   ```
-  Both myst.yml and config.yaml found in project root.
-  This project appears to be configured for multiple formats.
-  Please remove one config file and re-invoke /swc-jupyter-book.
-  ```
-
-- If **neither** found: halt and print:
-  ```
-  No build config found (myst.yml or config.yaml).
+  No myst.yml found in project root.
   Please run /swc-repo-scaffold first to generate the lesson repository structure.
   ```
 
-- If **exactly one** found: proceed.
+- If **found**: proceed.
 
 Do not write any files. Do not proceed if the guard check fails.
 
@@ -34,22 +26,17 @@ No parameters to collect — the build format is auto-detected from the config f
 
 Before building, gather information and display a confirmation prompt:
 
-1. **Detect format:**
-   - If `myst.yml` exists: format is `Jupyter Book 2.0`
-   - If `config.yaml` exists: format is `Workbench`
-
-2. **For Jupyter Book 2.0 only — detect environment:**
+1. **Detect environment:**
    - Check if `pixi.toml` exists in the project root
    - If present: environment is `pixi`
    - If absent: environment is `system myst`
 
-3. **Count episodes:**
+2. **Count episodes:**
    - Count `.md` files in `episodes/` directory
    - If `episodes/` does not exist, set count to `0`
 
-4. **Display confirmation prompt:**
+3. **Display confirmation prompt:**
 
-   **For Jupyter Book 2.0:**
    ```
    Ready to render lesson site.
 
@@ -61,18 +48,7 @@ Before building, gather information and display a confirmation prompt:
    Proceed with build? (yes / no)
    ```
 
-   **For Workbench:**
-   ```
-   Ready to render lesson site.
-
-   Format:   Workbench
-   Config:   config.yaml
-   Episodes: [N] files in episodes/
-
-   Proceed with build? (yes / no)
-   ```
-
-5. **Wait for confirmation:**
+4. **Wait for confirmation:**
    - If user types `no`: halt and print `Build cancelled.`
    - If user types `yes`: proceed to Section 3
 
@@ -90,10 +66,6 @@ Before building, gather information and display a confirmation prompt:
 - Run `myst --version`
 - If command fails or returns non-zero: halt and print the message from Section 4 ("myst not installed")
 
-**For Workbench:**
-- Run `Rscript -e 'packageVersion("sandpaper")'`
-- If command fails or returns non-zero: halt and print the message from Section 4 ("R/sandpaper not installed")
-
 ### Step 2: Run Build Command
 
 **For Jupyter Book 2.0 with `pixi.toml` present:**
@@ -106,11 +78,6 @@ Before building, gather information and display a confirmation prompt:
 
 **For Jupyter Book 2.0 without `pixi.toml`:**
 - Run `myst build --html` in the project root
-- Display output to user
-- Proceed to Step 3
-
-**For Workbench:**
-- Run `Rscript -e 'sandpaper::build_lesson()'` in the project root
 - Display output to user
 - Proceed to Step 3
 
@@ -157,17 +124,6 @@ After installation, re-invoke /swc-jupyter-book.
 See https://mystmd.org for full installation docs.
 ```
 
-### Build Tool Not Installed — R/sandpaper (Workbench)
-
-```
-R or the sandpaper package is not installed.
-
-To install sandpaper:
-  R -e 'install.packages("sandpaper", repos = "https://carpentries.r-universe.dev")'
-
-See https://carpentries.github.io/sandpaper-docs/ for full installation docs.
-```
-
 ### Success Message — Jupyter Book 2.0 with pixi
 
 ```
@@ -198,18 +154,6 @@ To preview the site, start the local server:
 
 The site will be available at http://localhost:3000
 (Note: Opening _build/html/index.html directly in a browser will not work correctly)
-```
-
-### Success Message — Workbench
-
-```
-✓ Lesson site built successfully.
-
-Format: Workbench
-Output: site/
-
-To preview locally, run:
-  Rscript -e 'sandpaper::serve()'
 ```
 
 ### Build Failure Message — Jupyter Book 2.0 with pixi
@@ -262,36 +206,12 @@ Build failed. Common fixes:
   Try restarting your shell or running: hash -r
 ```
 
-### Build Failure Message — Workbench
-
-After displaying raw build output, print:
-
-```
-Build failed. Common fixes:
-
-- If the error mentions missing R packages:
-  Install missing dependencies via R's install.packages() or the Carpentries R-universe
-
-- If the error mentions YAML syntax:
-  Check config.yaml for syntax errors (missing colons, incorrect indentation)
-
-- If the error mentions Workbench-specific syntax:
-  Check episode files for malformed challenge/solution blocks
-  Ensure all ::: fenced divs use valid Workbench class names
-
-- If episodes/ is empty or missing:
-  Episode content has not been written yet. Write episode content before building.
-```
-
 ---
 
 ## Section 5 — Constraints and Edge Cases
 
-- **Both `myst.yml` and `config.yaml` found:** Halt with the guard-check message from
-  Section 1. Do not write any files.
-
-- **Neither `myst.yml` nor `config.yaml` found:** Halt with the guard-check message
-  from Section 1. Do not write any files.
+- **`myst.yml` not found:** Halt with the guard-check message from Section 1.
+  Do not write any files.
 
 - **`episodes/` directory absent or empty:** Display the episode count as `0` in the
   confirmation prompt. Do not halt — the build tool will surface an appropriate error
@@ -302,9 +222,6 @@ Build failed. Common fixes:
 
 - **Jupyter Book 2.0 without `pixi.toml` and myst not installed:** Halt with the
   "myst not installed" message from Section 4 before attempting to build.
-
-- **Workbench and R/sandpaper not installed:** Halt with the "R/sandpaper not installed"
-  message from Section 4 before attempting to build.
 
 - **User types `no` at confirmation prompt:** Halt and print `Build cancelled.`
   Do not run any build command.
@@ -321,9 +238,8 @@ Build failed. Common fixes:
   with `ModuleNotFoundError` or `ImportError`. The build failure message from Section 4
   includes a suggestion to run `pixi add <package>`.
 
-- **Old or malformed config files:** The build tool (myst, pixi, or sandpaper) will
-  surface an error. Display the raw error and the appropriate build failure message
-  with suggestions.
+- **Old or malformed config files:** The build tool (myst or pixi) will surface an error.
+  Display the raw error and the appropriate build failure message with suggestions.
 
 - **User has both `myst.yml` and a dot-prefixed `.myst.yml` in the project root:**
   The guard check only looks for `myst.yml` (the canonical name). Proceed normally.

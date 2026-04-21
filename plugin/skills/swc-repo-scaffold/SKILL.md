@@ -3,10 +3,10 @@
 **Trigger:** This skill runs when the user invokes `/swc-repo-scaffold`.
 
 **Purpose:** Takes finalized episode briefs from `swc-event-orchestrator` and generates a
-complete, renderable lesson repository in one shot — all episode files with teaching
-scaffolding, a format-specific config file, README, index, and an instructor NOTES file.
-This is Stage 2 of the workshop development pipeline; it runs after the outline has been
-reviewed and approved.
+complete, renderable Jupyter Book 2.0 lesson repository in one shot — all episode files
+with teaching scaffolding, `myst.yml` config, `pixi.toml` environment, README, index, and
+an instructor NOTES file. This is Stage 2 of the workshop development pipeline; it runs
+after the outline has been reviewed and approved.
 
 **Guard check:** On invocation, verify that `outline/episodes/` exists and contains at
 least one `.md` file. If not, halt immediately and print:
@@ -32,17 +32,11 @@ Read `outline/plan.md` to extract default values before prompting. Specifically,
 
 Then collect the following from the user:
 
-**Required:**
-- `target_format` — Target output format. Accepted values: `jupyter-book-2` | `workbench`.
-  Default: `jupyter-book-2`. If the user provides any other value, halt and print:
-  `Unknown format "[value]". Accepted values: jupyter-book-2, workbench.`
-
 **Optional (press Enter to accept default):**
 - `lesson_title` — Human-readable lesson title. Default: title extracted from `outline/plan.md`.
 - `instructor_names` — Comma-separated list of instructor names. Used in `myst.yml` authors
   and README. Default: omit authors block.
 - `license` — License identifier. Default: `CC-BY-4.0`.
-- `carpentry` — Workbench only: carpentry code. Default: `incubator`.
 - `github_repo` — GitHub org/repo slug (e.g. `myorg/my-lesson`). Used in `myst.yml`
   metadata only. Default: omit.
 
@@ -52,14 +46,13 @@ user to type `yes` or `no` before writing anything:
 ```
 Ready to scaffold. Please confirm:
 
-  Format:    [jupyter-book-2 | workbench]
+  Format:    Jupyter Book 2.0
   Output:    project root
   Title:     [lesson_title]
   Episodes:  [N] episodes from outline/episodes/
   Capstone:  [yes / no]
   License:   [license]
   [Instructors: [names] — if provided]
-  [Carpentry: [code] — Workbench only]
 
 Proceed? (yes / no)
 ```
@@ -122,13 +115,9 @@ entirely. Do not write a capstone file.
 
 ### Step 5: Write Config File
 
-**Jupyter Book 2.0** — Write `myst.yml` to the project root. See Section 4 for the exact
-format. The `toc` lists `index.md` first, then each episode file in `NN-` order, capstone
-last if present.
-
-**Workbench** — Write `config.yaml` to the project root. See Section 4 for the exact
-format. The `episodes` list contains episode filenames in `NN-` order, capstone last if
-present.
+Write `myst.yml` to the project root. See Section 4 for the exact format. The `toc` lists
+`index.md` first, then each episode file in `NN-` order, capstone last if present. Include
+a `site:` section with template configuration for HTML rendering.
 
 ### Step 6: Write Supporting Files
 
@@ -138,15 +127,8 @@ Write the following files to the project root:
 - `index.md` — Overview, prerequisites, and schedule table from plan. See Section 4.
 - `NOTES.md` — Cut topics for instructor reference. If `outline/cut-topics.md` exists,
   reproduce its table verbatim. If absent, write the "not found" placeholder. See Section 4.
-
-**Jupyter Book 2.0 only** — additionally write:
 - `pixi.toml` — starter Python environment file with mystmd pre-installed and a
   commented block for lesson-specific dependencies. See Section 4.
-
-**Workbench only** — additionally write:
-- `instructors/introduction.md` — placeholder instructor notes file
-- `learners/setup.md` — placeholder setup instructions file
-- `profiles/` — create the directory; leave empty
 
 ### Step 7: Confirm to User
 
@@ -160,18 +142,12 @@ Lesson repo scaffolded in the project root.
   │   ├── 01-<label>.md
   │   ├── 02-<label>.md
   │   [... one line per episode, capstone last if present]
-  ├── [myst.yml | config.yaml]
+  ├── myst.yml
+  ├── pixi.toml
   ├── index.md
   ├── README.md
   ├── NOTES.md
-  ├── pixi.toml              ← Jupyter Book 2.0 only
   └── outline/   ← orchestrator output (unchanged)
-[Workbench only, also:]
-  ├── instructors/
-  │   └── introduction.md
-  ├── learners/
-  │   └── setup.md
-  └── profiles/
 
 Next step: write episode content into the episodes/ files.
 Each file contains instructional placeholder comments showing what to write
@@ -191,33 +167,19 @@ If any prerequisite labels were unresolvable (Step 3), append a warning:
 
 ## Section 4 — Output File Specifications
 
-### Episode Frontmatter — Workbench Format
-
-Strip the brief frontmatter to the three fields Workbench requires:
-
-```yaml
----
-title: "[from brief title field]"
-teaching: [from brief teaching field]
-exercises: [from brief exercises field]
----
-```
-
-### Episode Frontmatter — Jupyter Book 2.0 Format
+### Episode Frontmatter
 
 Keep the full brief frontmatter verbatim. All fields in the brief (including the `options`
 block) are valid MyST frontmatter and should be preserved without modification.
 
 ### Prerequisite Callout Block
 
-Insert this block after the `objectives` fenced-div and before the Teaching Content
+Insert this block after the `objectives` admonition and before the Teaching Content
 section. Omit entirely if the episode has no `options.prerequisites`.
 
-The same syntax works for both Workbench and Jupyter Book 2.0:
-
 ```
-::: prereq
-## Prerequisites
+:::{admonition} Prerequisites
+:class: prereq
 This episode assumes you have completed:
 - [Title of Episode A](NN-label-a.md)
 - [Title of Episode B](NN-label-b.md)
@@ -234,8 +196,6 @@ This block replaces the line
 Substitute `[teaching]` with the `teaching` value and `[exercises]` with the
 `exercises` value from the brief frontmatter.
 
-The same block is used for both output formats:
-
 ```markdown
 ## Teaching Content
 
@@ -245,45 +205,40 @@ The same block is used for both output formats:
 
 ## Exercises
 
-::::::::::::::::::::::::::::::::::::::::::::: challenge
-## Challenge: [title from brief]
+:::{admonition} Challenge: [title from brief]
+:class: challenge
 
 <!-- Write a challenge that asks learners to apply the skills from this episode. -->
 <!-- This should take approximately [exercises] minutes. -->
 
-::::::::::::::::::::::: solution
+:::
+
+:::{admonition} Solution
+:class: solution dropdown
 
 <!-- Solution goes here. -->
 
-::::::::::::::::::::::::::::::::::::::::::::::::::::::::
-
-:::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+:::
 ```
 
 ### Capstone Episode File (`NN-capstone.md`)
 
-**Workbench frontmatter:**
+**Frontmatter** — use the capstone scope summary as the description:
 ```yaml
 ---
 title: "Capstone Project"
+description: "[Capstone scope description from outline/plan.md Section 7, first sentence]"
 teaching: 0
 exercises: 0
 ---
 ```
 
-**Jupyter Book 2.0 frontmatter** — use the capstone scope summary as the description:
-```yaml
----
-title: "Capstone Project"
-description: "[Capstone scope description from outline/plan.md Section 7, first sentence]"
----
-```
-
-**Body (same for both formats):**
+**Body:**
 
 ```markdown
-::: callout
-## Optional Episode
+:::{admonition} Optional Episode
+:class: callout
+
 This capstone project is **optional**. It draws on skills from all preceding episodes
 and is intended for participants who finish the scheduled content early, or for
 self-directed follow-up after the workshop.
@@ -294,9 +249,10 @@ Required prerequisite episodes:
 [... one line per required thread from plan.md Capstone section]
 :::
 
-:::::: objectives
+:::{admonition} Objectives
+:class: objectives
 - Apply skills from all preceding episodes to a self-directed research problem
-::::::
+:::
 
 ## Capstone Scope
 
@@ -307,15 +263,16 @@ Required prerequisite episodes:
 <!-- Write your capstone challenge here, drawing on the scope above. -->
 <!-- Participants should work independently or in pairs. -->
 
-:::::: keypoints
+:::{admonition} Key Points
+:class: keypoints
 - [Instructor to fill after capstone design is complete]
-::::::
+:::
 ```
 
 If the Capstone section in plan.md does not list required threads, omit the bullet list
-from the `callout` block but keep the rest of the body.
+from the callout but keep the rest of the body.
 
-### `myst.yml` (Jupyter Book 2.0)
+### `myst.yml`
 
 ```yaml
 version: 1
@@ -332,29 +289,9 @@ project:
     - file: episodes/02-[label].md
     # ... one entry per episode in NN order
     - file: episodes/NN-capstone.md  # include only if capstone was generated
-```
-
-### `config.yaml` (Workbench)
-
-```yaml
-carpentry: "[carpentry]"
-title: "[lesson_title]"
-life_cycle: "pre-alpha"
-license: "[license]"
-
-episodes:
-- 01-[label].md
-- 02-[label].md
-# ... one entry per episode filename in NN order
-# include NN-capstone.md last if capstone was generated
-
-instructors:
-- introduction.md
-
-learners:
-- setup.md
-
-profiles: []
+site:
+  template: book-theme
+  title: "[lesson_title]"
 ```
 
 ### `README.md`
@@ -364,7 +301,7 @@ profiles: []
 
 **Duration:** [N] day(s) × [H] hours/day
 **Audience:** [audience level]
-**Format:** [Jupyter Book 2.0 | Carpentries Workbench]
+**Format:** Jupyter Book 2.0
 [**Instructors:** [names] — include only if instructor_names provided]
 
 ## Description
@@ -374,7 +311,6 @@ profiles: []
 ## Setup Instructions
 
 <!-- Add learner setup instructions here. -->
-<!-- See learners/setup.md for the detailed setup page (Workbench). -->
 
 ## Instructor Information
 
@@ -453,33 +389,11 @@ preview = "myst start"
 
 ---
 
-### Workbench Placeholder Files
-
-**`instructors/introduction.md`:**
-```markdown
-# Instructor Notes
-
-<!-- Add instructor-only facilitation notes here. -->
-<!-- This file is visible only in the instructor view of the rendered lesson. -->
-```
-
-**`learners/setup.md`:**
-```markdown
-# Setup
-
-<!-- Add learner setup instructions here. -->
-<!-- Include software installation, account creation, and data download steps. -->
-```
-
----
-
 ## Section 5 — Constraints and Edge Cases
 
 - **No `outline/episodes/` directory or no `.md` files found:** Halt immediately with
   the guard-check message from Section 1. Do not write any files.
 
-- **Unknown `target_format` value:** Halt before writing any files. Print:
-  `Unknown format "[value]". Accepted values: jupyter-book-2, workbench.`
 
 - **Root-level files already exist (rerun):** Overwrite all files written by this skill.
   Do not merge or append. `outline/` is never modified. This mirrors the behavior of
@@ -492,7 +406,7 @@ preview = "myst start"
     files. Any content written since the last scaffold run will be lost.
   ```
 
-- **`pixi.toml` already exists on rerun (Jupyter Book 2.0):** The user may have added
+- **`pixi.toml` already exists on rerun:** The user may have added
   lesson-specific dependencies to `pixi.toml` since the last scaffold run. Do NOT
   overwrite it. Print instead:
   ```
