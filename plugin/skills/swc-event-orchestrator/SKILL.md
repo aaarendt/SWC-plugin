@@ -319,12 +319,12 @@ Valid reason values:
 - Filename: `NN-<label>.md` where `NN` is a zero-padded two-digit sequence number
   matching the episode's position in the schedule (01, 02, 03 ...)
 - Content: follows `episode-brief-schema.md` exactly
-- `options.objectives`: each item must open with an action verb from
+- `objectives`: each item must open with an action verb from
   `plugin/skills/blooms-verbs.md`; do NOT use: understand, know, learn, appreciate,
   be aware of, become familiar with, gain knowledge of, be exposed to
-- `options.questions`: 2–3 priming questions that activate prior knowledge and
+- `questions`: 2–3 priming questions that activate prior knowledge and
   frame what learners will be able to do
-- `options.keypoints`: 2–4 concrete takeaways stated as things the learner now knows
+- `keypoints`: 2–4 concrete takeaways stated as things the learner now knows
   or can do — not restatements of the objectives
 
 ---

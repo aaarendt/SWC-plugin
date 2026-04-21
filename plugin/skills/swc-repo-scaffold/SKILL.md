@@ -198,8 +198,8 @@ Strip the brief frontmatter to the three fields Workbench requires:
 ```yaml
 ---
 title: "[from brief title field]"
-teaching: [from options.teaching]
-exercises: [from options.exercises]
+teaching: [from brief teaching field]
+exercises: [from brief exercises field]
 ---
 ```
 
@@ -231,8 +231,8 @@ Use the resolved title and output filename from the episode registry for each li
 This block replaces the line
 `<!-- Episode content placeholder — filled by swc-repo-scaffold -->` in each episode file.
 
-Substitute `[teaching]` with the `options.teaching` value and `[exercises]` with the
-`options.exercises` value from the brief frontmatter.
+Substitute `[teaching]` with the `teaching` value and `[exercises]` with the
+`exercises` value from the brief frontmatter.
 
 The same block is used for both output formats:
 
