@@ -22,14 +22,14 @@ Halt immediately on the first failure.
 
 ### Guard 1 — Episodes directory exists and has content
 
-Check that the directory `outline/episodes/` exists in the project root and
+Check that the directory `episodes/` exists in the project root and
 contains at least one `.md` file.
 
 If the directory does not exist or contains no `.md` files, halt and print:
 
 ```
 No episodes found.
-Expected: outline/episodes/ with at least one .md file.
+Expected: episodes/ with at least one .md file.
 Write episode content before running narrative review.
 ```
 
@@ -47,7 +47,7 @@ Run /swc-event-orchestrator first, or restore plan.md before running narrative r
 
 ### Guard 3 — No episode has a content placeholder
 
-Scan every `.md` file in `outline/episodes/` for the line:
+Scan every `.md` file in `episodes/` for the line:
 
 ```
 <!-- Episode content placeholder — filled by swc-repo-scaffold -->
@@ -65,7 +65,7 @@ Write teaching content for all episodes before running narrative review.
 
 Once all guard checks pass, read the following files in full:
 
-1. Every `.md` file in `outline/episodes/` — collect the full set for cross-episode
+1. Every `.md` file in `episodes/` — collect the full set for cross-episode
    analysis
 2. `outline/plan.md` — used to determine day assignments and slot ordering for D1
 3. `workshop-personas.md` in the project root — if present, used to inform T1
@@ -191,11 +191,11 @@ the actual content of the referenced episode.
 **Classification:** CRITICAL
 
 For each episode, read `options.prerequisites`. Each entry is a label string.
-Collect the set of all episode labels present in `outline/episodes/` (from each
+Collect the set of all episode labels present in `episodes/` (from each
 file's `label` frontmatter field).
 
 **Pass condition:** Every label listed in `options.prerequisites` for any episode
-matches the `label` field of at least one other episode in `outline/episodes/`.
+matches the `label` field of at least one other episode in `episodes/`.
 
 **Fail:** For each prerequisite label that does not match any episode label,
 produce one flag:
@@ -203,7 +203,7 @@ produce one flag:
 ```
 [C2] CRITICAL — Prerequisite label not found in schedule:
   Episode [label] ("[title]") lists prerequisite "[missing-label]"
-  No episode with label "[missing-label]" was found in outline/episodes/.
+  No episode with label "[missing-label]" was found in episodes/.
   Suggestion: Add the missing episode to the schedule, correct the label to
   match an existing episode, or remove the prerequisite if it is no longer
   needed.
@@ -387,7 +387,7 @@ Re-run /swc-narrative-review after making revisions.
 
 ## Section 5 — Constraints and Edge Cases
 
-- **`outline/episodes/` missing or empty:** Halt with Guard 1 message. Do not
+- **`episodes/` missing or empty:** Halt with Guard 1 message. Do not
   write any files.
 
 - **`outline/plan.md` not found:** Halt with Guard 2 message. Do not write any

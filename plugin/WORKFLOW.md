@@ -17,9 +17,9 @@ Stage 3  [content writing]        Write episode content
 Stage 4  swc-episode-review       Review each episode individually
 Stage 5  swc-narrative-review     Review cross-episode coherence
 Stage 6  swc-equity-review        Equity and inclusion pass
-Stage 7  swc-digital-accessibility-review  Accessibility pass
-Stage 8  swc-instructor-guide     Generate instructor guide
-Stage 9  swc-jupyter-book         Render final lesson site
+Stage 7  swc-instructor-guide     Generate instructor guide
+Stage 8  swc-jupyter-book         Render final lesson site
+Stage 9  swc-digital-accessibility-review  Accessibility pass (requires rendered HTML)
 ```
 
 ---
@@ -174,18 +174,9 @@ career stages, and identities likely to be present in the room.
 
 ---
 
-## Stage 7 — Accessibility Review (`swc-digital-accessibility-review`)
+## Stage 7 — Instructor Guide (`swc-instructor-guide`)
 
-Reviews all episodes for digital accessibility: alt text, heading structure,
-color-independent conveyed information, and screen-reader-compatible formatting.
-
-**Reference:** `skills/swc-digital-accessibility-review/SKILL.md`
-
----
-
-## Stage 8 — Instructor Guide (`swc-instructor-guide`)
-
-**Prerequisite:** Stages 4–7 complete (or close to it). Works best with
+**Prerequisite:** Stages 4–6 complete (or close to it). Works best with
 `workshop-personas.md` present.
 
 Generates `instructor-guide.md` — timing guidance, facilitation notes, anticipated
@@ -198,11 +189,24 @@ Can be regenerated for each delivery if the audience or personas change.
 
 ---
 
-## Stage 9 — Render (`swc-jupyter-book`)
+## Stage 8 — Render (`swc-jupyter-book`)
 
 Renders the final lesson site in the target format (Jupyter Book 2.0 or Workbench).
 
 **Reference:** `skills/swc-jupyter-book/SKILL.md`
+
+---
+
+## Stage 9 — Accessibility Review (`swc-digital-accessibility-review`)
+
+**Prerequisite:** Stage 8 complete. Requires a rendered HTML file or hosted URL —
+cannot run on Markdown source.
+
+Reviews rendered episode pages for digital accessibility: alt text, heading structure,
+color contrast, keyboard navigation, and screen-reader-compatible formatting.
+Run once per episode page, or on any page that was substantially revised after rendering.
+
+**Reference:** `skills/swc-digital-accessibility-review/SKILL.md`
 
 ---
 
@@ -217,9 +221,9 @@ Renders the final lesson site in the target format (Jupyter Book 2.0 or Workbenc
 | 4 | swc-episode-review | Per-episode review notes |
 | 5 | swc-narrative-review | `outline/narrative-review.md` |
 | 6 | swc-equity-review | Equity review notes |
-| 7 | swc-digital-accessibility-review | Accessibility review notes |
-| 8 | swc-instructor-guide | `instructor-guide.md` |
-| 9 | swc-jupyter-book | Rendered lesson site |
+| 7 | swc-instructor-guide | `instructor-guide.md` |
+| 8 | swc-jupyter-book | Rendered lesson site |
+| 9 | swc-digital-accessibility-review | Accessibility review notes |
 
 ---
 
