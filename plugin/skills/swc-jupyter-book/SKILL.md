@@ -133,10 +133,10 @@ Format:      Jupyter Book 2.0
 Environment: pixi
 Output:      _build/html/
 
-To preview the site, start the local server:
-  pixi run preview
+To preview the site, run in a terminal:
+  myst start
 
-The site will be available at http://localhost:3000
+The site will be available at http://localhost:3000 once the server is running.
 (Note: Opening _build/html/index.html directly in a browser will not work correctly)
 ```
 
@@ -149,10 +149,10 @@ Format:      Jupyter Book 2.0
 Environment: system myst
 Output:      _build/html/
 
-To preview the site, start the local server:
+To preview the site, run in a terminal:
   myst start
 
-The site will be available at http://localhost:3000
+The site will be available at http://localhost:3000 once the server is running.
 (Note: Opening _build/html/index.html directly in a browser will not work correctly)
 ```
 
