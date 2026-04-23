@@ -21,20 +21,20 @@ Halt immediately on the first failure.
 
 ### Guard 1 — Episodes directory exists and has content
 
-Check that the directory `outline/episodes/` exists in the project root and
+Check that the directory `episodes/` exists in the project root and
 contains at least one `.md` file.
 
 If the directory does not exist or contains no `.md` files, halt and print:
 
 ```
 No episodes found.
-Expected: outline/episodes/ with at least one .md file.
+Expected: episodes/ with at least one .md file.
 Write episode content before running equity review.
 ```
 
 ### Guard 2 — No episode has a content placeholder
 
-Scan every `.md` file in `outline/episodes/` for the line:
+Scan every `.md` file in `episodes/` for the line:
 
 ```
 <!-- Episode content placeholder — filled by swc-repo-scaffold -->
@@ -67,7 +67,7 @@ Check that the SWC plugin is correctly installed.
 
 Once all guard checks pass, read the following files in full:
 
-1. Every `.md` file in `outline/episodes/` — collect the full set for cross-episode
+1. Every `.md` file in `episodes/` — collect the full set for cross-episode
    analysis
 2. `plugin/skills/swc-equity-review/title-vi-reference.md` — criteria for L1 and R2
 3. `plugin/skills/swc-equity-review/swc-pedagogy.md` — criteria for L2, L3, I1, I2, T1, T2
@@ -497,7 +497,7 @@ Re-run /swc-equity-review after making revisions.
 
 ## Section 5 — Constraints and Edge Cases
 
-- **`outline/episodes/` missing or empty:** Halt with Guard 1 message. Do not
+- **`episodes/` missing or empty:** Halt with Guard 1 message. Do not
   write any files.
 
 - **One or more episodes contain the placeholder line:** Halt with Guard 2 message,
