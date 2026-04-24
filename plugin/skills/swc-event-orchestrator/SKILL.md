@@ -96,6 +96,7 @@ Execute these steps in order after the user confirms the config in Section 2.
 - Read `plugin/skills/blooms-verbs.md` — Bloom's Revised Taxonomy verb list
 - Read `plugin/skills/swc-event-orchestrator/episode-brief-schema.md` — output format
 - Read `plugin/skills/swc-event-orchestrator/workshop-config-schema.md` — slug rules and entry requirements vocabulary
+- Read `plugin/skills/carpentries-lesson-design.md` — Carpentries backwards design, concept maps, formative assessment, episode structure rationale, and pacing guidance; apply throughout steps 2–9
 
 ### Step 1a: Validate Config Slugs
 
@@ -163,6 +164,10 @@ To determine stability tier, cross-reference the Stability Map in `topic-invento
 
 ### Step 6: Apply Backward Design
 
+**See `plugin/skills/carpentries-lesson-design.md` Section 1 for the full backwards
+design rationale.** Include only episodes whose objectives trace forward to a terminal
+outcome; cut content that is "interesting but not linked" to the workshop goal.
+
 Establish the workshop goal:
 - If `event.purpose.summary` is present: use it as the goal verbatim
 - If absent: use the generic question "What should participants be able to *do* at
@@ -189,6 +194,11 @@ Then select from the remaining candidate pool:
   record reason as `time-budget` in cut topics
 
 ### Step 7: Build Prerequisite Chain
+
+**Apply the concept map approach from `plugin/skills/carpentries-lesson-design.md`
+Section 2:** mentally map concept nodes and edges across selected episodes to surface
+hidden prerequisites before sequencing. An episode covering more than 5–7 distinct
+concepts is a split candidate; flag it.
 
 For each selected episode, identify what prerequisite knowledge it assumes:
 - Is that prerequisite another selected episode? → record the dependency
@@ -323,9 +333,13 @@ Valid reason values:
   `plugin/skills/blooms-verbs.md`; do NOT use: understand, know, learn, appreciate,
   be aware of, become familiar with, gain knowledge of, be exposed to
 - `questions`: 2–3 priming questions that activate prior knowledge and
-  frame what learners will be able to do
+  frame what learners will be able to do; questions must NOT be answerable
+  before completing the episode (see carpentries-lesson-design.md Section 4)
 - `keypoints`: 2–4 concrete takeaways stated as things the learner now knows
   or can do — not restatements of the objectives
+- Time allocation: apply the pacing guidance in `carpentries-lesson-design.md`
+  Section 6; leave a ~5 min buffer within the slot; flag any episode with
+  options.exercises < 10 min as under-scoped
 
 ---
 
