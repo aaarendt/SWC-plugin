@@ -62,6 +62,7 @@ Ready to generate instructor guide. Please confirm:
   Title:     [workshop_title]
   Duration:  [N] day(s) × [H] hours/day
   Audience:  [audience level]
+  Workshop type: [traditional / genAI]
   [⚠ [output_filename] already exists and will be overwritten. — include only if file exists]
 
 Proceed? (yes / no)
@@ -79,6 +80,9 @@ Execute these steps in order after the user confirms.
 
 - Read all `.md` files in `episodes/` in ascending `NN-` prefix order
 - Read `outline/plan.md` in full
+- If `outline/workshop-config.yaml` exists: read it; extract `event.workshop_type`;
+  store as `workshop_type`. Default to `traditional` if the file is not found, the
+  field is absent, or the value is not `genAI`. Do NOT halt if the file is missing.
 - If `workshop-personas.md` exists: read it in full; set `has_personas = true`
 - If `workshop-personas.md` does not exist: set `has_personas = false`; print:
   `workshop-personas.md not found — skipping Domain Adaptation section`
@@ -174,7 +178,9 @@ For each episode in `episodes/` (in `NN-` prefix order):
 4. If the episode has prerequisites: list them by title (resolved from episode registry).
    If a prerequisite label is not in the registry, insert it as-is with:
    `<!-- Prerequisite not resolved: [label] -->`
-5. Write the four facilitation placeholder blocks:
+5. Write the facilitation placeholder blocks.
+
+**If `workshop_type: traditional` or absent** — write the standard four blocks:
 
 ```markdown
 **Timing Guidance**
@@ -192,6 +198,52 @@ For each episode in `episodes/` (in `NN-` prefix order):
 **Discussion Prompts**
 <!-- Instructor to fill: questions to ask the room during teaching; include both
      formative check questions and open-ended discussion starters -->
+```
+
+**If `workshop_type: genAI`** — write five blocks; replace "Suggested Demonstrations"
+with the Instructor Prompt Playbook and append two additional blocks:
+
+```markdown
+**Timing Guidance**
+<!-- Instructor to fill: note where this episode typically runs long or short, and which
+     sections learners want to linger on versus move through quickly -->
+
+**Common Sticking Points**
+<!-- Instructor to fill: anticipated misconceptions, concepts that confuse learners,
+     and how to recognize when the room is lost on this topic -->
+
+**Instructor Prompt Playbook**
+<!-- Instructor to fill:
+     PROMPT: The prompt you will type during the anchor demo (after learners report back
+       in the Explore–Compare–Debrief pattern). Write it out verbatim so you can paste or
+       type it consistently across deliveries.
+     EXAMPLE RESPONSE: What a high-quality AI response to this prompt looks like.
+       Note what makes it good — structure, specificity, edge-case handling, etc.
+     DEBRIEF TALKING POINTS:
+       - What makes this prompt effective (specificity, context provided, constraints stated)
+       - Which learner variations from the report-back are valid alternative approaches
+       - What failure modes to demonstrate deliberately (e.g. an under-specified prompt
+         that produces plausible but incorrect output)
+     WORKFLOW CONTRAST NARRATION:
+       How you would have done this task before LLMs (e.g. "I'd have searched Stack Overflow
+       for X, then adapted the top answer"). What is different about the thinking required now.
+       The honest trade-off: what LLMs give you faster, what still requires verification,
+       and why. See genai-teaching-reference.md Section 7. -->
+
+**Discussion Prompts**
+<!-- Instructor to fill: questions to ask the room during teaching; include both
+     formative check questions and open-ended discussion starters -->
+
+**Handling Divergent Outputs**
+<!-- Instructor to fill: how to manage the room when learners have different AI outputs
+     after an exercise; suggested check-in questions that assess criteria not content
+     (e.g. "Does your output do X?" rather than "Does your output look like mine?");
+     how to use the report-back phase of Explore–Compare–Debrief productively -->
+
+**Verification Checkpoints**
+<!-- Instructor to fill: specific tests, commands, or checks learners can run to
+     verify their AI-generated output is correct; note any common failure modes
+     where AI output appears correct but fails on edge cases -->
 ```
 
 ### Step 7: Generate Day-Level Pacing Guidance
@@ -347,9 +399,32 @@ cumulative workshop outcomes]
 <!-- Instructor to fill: anticipated misconceptions, concepts that confuse learners,
      and how to recognize when the room is lost on this topic -->
 
+[If workshop_type: traditional — include this block:]
 **Suggested Demonstrations**
 <!-- Instructor to fill: live demo ideas that work well for this episode; note any
      setup requirements or environment dependencies -->
+
+[If workshop_type: genAI — replace Suggested Demonstrations with these three blocks:]
+**Instructor Prompt Playbook**
+<!-- Instructor to fill:
+     PROMPT: The prompt you will type during the anchor demo (after learners report back).
+       Write it out verbatim so you can paste or type it consistently across deliveries.
+     EXAMPLE RESPONSE: What a high-quality AI response to this prompt looks like.
+       Note what makes it good — structure, specificity, edge-case handling, etc.
+     DEBRIEF TALKING POINTS:
+       - What makes this prompt effective
+       - Which learner variations are valid alternative approaches
+       - What failure modes to demonstrate deliberately
+     WORKFLOW CONTRAST NARRATION:
+       How you would have done this before LLMs. The honest trade-off. -->
+
+**Handling Divergent Outputs**
+<!-- Instructor to fill: how to manage the room when learners have different AI outputs;
+     check-in questions that assess criteria not content -->
+
+**Verification Checkpoints**
+<!-- Instructor to fill: tests or checks learners can run; common failure modes where
+     AI output appears correct but fails on edge cases -->
 
 **Discussion Prompts**
 <!-- Instructor to fill: questions to ask the room during teaching; include both
@@ -401,6 +476,13 @@ used in teaching can be adapted to increase relevance for different audiences.
 ## 6. Setup and Logistics Checklist
 
 Use this checklist before each workshop delivery.
+
+[If workshop_type: genAI — include this block first:]
+**AI Tool Access (genAI workshop)**
+<!-- Instructor to fill: which AI tool(s) this workshop uses (Claude, ChatGPT, GitHub
+     Copilot, etc.); account creation or API key setup instructions; rate limit
+     awareness (free tiers may throttle during workshop); fallback plan if a service
+     is unavailable or slow -->
 
 **Environment and Tools**
 <!-- Instructor to fill: software installation requirements, account setup, data downloads -->

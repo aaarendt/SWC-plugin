@@ -65,6 +65,11 @@ Once all guard checks pass, read the following files in full:
    note if absent, skip A2)
 5. Any additional `.md` files passed as optional arguments (preceding episodes;
    used for check C1)
+6. `outline/workshop-config.yaml` — if present in the project root; extract
+   `event.workshop_type` and store as `workshop_type`. Default to `traditional`
+   if the file is not found, the field is absent, or the value is not `genAI`.
+   **Do NOT halt if this file is missing.** If `workshop_type: traditional` or
+   absent: skip all genAI-specific checks (C4) entirely.
 
 If `plugin/skills/blooms-verbs.md` is not found, halt and print:
 
@@ -280,8 +285,8 @@ One flag per missing concept.
 **Precondition:** An `## Exercises` section with at least one challenge block is
 present. If no exercises section exists, skip this check (see Section 5).
 
-**Pass condition:** Every challenge block in `## Exercises` can be completed
-using only:
+**Pass condition (workshop_type: traditional or absent):** Every challenge block
+in `## Exercises` can be completed using only:
 - Knowledge taught in this episode's `## Teaching Content`, plus
 - Knowledge from episodes named in `options.prerequisites`
 
@@ -289,12 +294,31 @@ A challenge is unsolvable if it requires applying a technique, using a tool, or
 knowing a concept that the Teaching Content never addresses and no prerequisite
 covers.
 
-**Fail:** For each challenge that fails this test:
+**Pass condition (workshop_type: genAI):** A challenge passes C2 if it meets
+EITHER of the following:
+(a) The original solvability condition above, OR
+(b) The challenge specifies an AI-assisted task AND includes explicit acceptance
+    criteria or a verification step that the learner can apply to their own output
+    without a canonical answer.
+
+A genAI challenge FAILS C2 if it specifies an AI-assisted task with no verification
+step — learners cannot determine whether they succeeded.
+
+**Fail (traditional):** For each challenge that fails this test:
 
 ```
 [C2] CRITICAL — Challenge "[challenge title or opening line]" requires knowledge
 not available to the learner at this point in the curriculum:
 "[specific missing knowledge — name the concept, tool, or technique]"
+```
+
+**Fail (genAI — AI task without verification):** For each challenge that fails:
+
+```
+[C2] CRITICAL — Challenge "[title]" specifies an AI-assisted task but provides no
+acceptance criteria or verification step. Learners cannot determine if their output
+is correct. Add: what the output must do, produce, or pass (e.g. a test, a format
+check, a peer comparison criterion).
 ```
 
 One flag per failing challenge.
@@ -336,6 +360,36 @@ challenge or scoping it more tightly.
 
 ---
 
+#### C4 — GenAI Output Verification
+**Classification:** CRITICAL
+**Source:** `plugin/skills/genai-teaching-reference.md` Section 2
+
+**Precondition:** `workshop_type: genAI` AND an `## Exercises` section with at least
+one challenge block is present.
+- If `workshop_type: traditional` or absent: skip this check entirely. In the report,
+  list it as: `C4 GenAI output verification — skipped (traditional workshop)`
+- If `workshop_type: genAI` but no `## Exercises` section: skip this check. In the
+  report, list it as: `C4 GenAI output verification — skipped (no Exercises section found)`
+
+**Pass condition:** Every challenge block in `## Exercises` includes at least ONE of:
+(a) Explicit acceptance criteria — a statement of what the output must do or produce
+    (e.g. "the output must…", "verify by running…", "check that your function…")
+(b) A runnable test or check the learner can execute themselves
+(c) A peer-comparison instruction (e.g. "compare your output with a neighbour and
+    identify one difference")
+
+**Fail:** For each challenge lacking any of the above:
+
+```
+[C4] CRITICAL — GenAI exercise "[challenge title or opening line]" does not specify
+how learners will know their output is acceptable. Add acceptance criteria, a runnable
+check, or a peer-comparison step (see genai-teaching-reference.md Section 2).
+```
+
+One flag per failing challenge.
+
+---
+
 ## Section 4 — Verdict, Output File, and Confirmation
 
 ### Verdict Rules
@@ -344,7 +398,7 @@ Apply in order. The first matching rule determines the verdict.
 
 ```
 REQUIRES SUBSTANTIAL REWORK
-  — if any CRITICAL flag is present (from B1, C1, or C2)
+  — if any CRITICAL flag is present (from B1, C1, C2, or C4)
 
 NEEDS REVISION
   — if no CRITICAL flags are present, but one or more non-critical flags
@@ -379,7 +433,7 @@ the same episode):
 [If no flags were produced, write exactly:]
 None — all checks passed.
 
-[For each flag, in check-code order (A1 → A2 → A3 → B1 → B2 → B3 → B4 → C1 → C2 → C3), write:]
+[For each flag, in check-code order (A1 → A2 → A3 → B1 → B2 → B3 → B4 → C1 → C2 → C3 → C4), write:]
 
 ### [Flag code] — [brief label, e.g. "Non-Bloom's verb in objective 2"]
 
@@ -401,6 +455,7 @@ None — all checks passed.
 - A2 Timing consistency
 - B1 Bloom's verbs
 - C2 Challenge solvability
+- C4 GenAI output verification
 
 [If a check was skipped rather than passed, list it as:]
 - [Code] [Check name] — skipped ([reason])
@@ -444,7 +499,7 @@ Review complete: [READY | NEEDS REVISION | REQUIRES SUBSTANTIAL REWORK]
 
   Critical flags:     [N]
   Non-critical flags: [N]
-  Checks passed:      [N of 9 applicable checks]
+  Checks passed:      [N of 9 applicable checks (traditional) / N of 10 applicable checks (genAI)]
 ```
 
 If the verdict is READY, append:
@@ -482,6 +537,14 @@ Re-run /swc-episode-review after making revisions.
 
 - **`outline/plan.md` not found:** Skip check A2. In the report, list it as:
   `A2 Timing consistency — skipped (outline/plan.md not found in project root)`
+  Do not halt.
+
+- **`outline/workshop-config.yaml` not found:** Default `workshop_type` to `traditional`.
+  Skip check C4. Do not halt. Do not print a warning — this is expected for traditional
+  workshops and for episode-review invocations in isolation.
+
+- **`workshop_type: genAI` but no `## Exercises` section:** Skip check C4. In the report,
+  list it as: `C4 GenAI output verification — skipped (no Exercises section found)`
   Do not halt.
 
 - **`options.prerequisites` absent from frontmatter:** Do not skip or relax C1.

@@ -58,8 +58,10 @@ Skills run inside a workshop project directory, not inside this repo.
 | `plugin/WORKFLOW.md` | Full pipeline narrative with stage-by-stage guidance |
 | `plugin/skills/blooms-verbs.md` | Bloom's verbs for objective-writing; shared by orchestrator, scaffold, episode-review |
 | `plugin/skills/swc-event-orchestrator/episode-brief-schema.md` | Canonical schema for episode `.md` files (frontmatter + body) |
-| `plugin/skills/swc-event-orchestrator/workshop-config-schema.md` | Schema for `outline/workshop-config.yaml` |
+| `plugin/skills/swc-event-orchestrator/workshop-config-schema.md` | Schema for `outline/workshop-config.yaml`; includes `workshop_type` field (traditional vs genAI) |
 | `plugin/skills/swc-episode-review/adult-learning-principles.md` | Adult learning / Diátaxis reference for episode review checks |
+| `plugin/skills/carpentries-lesson-design.md` | Carpentries backwards design, concept maps, formative assessment, pacing guidance |
+| `plugin/skills/genai-teaching-reference.md` | GenAI teaching principles; read when `workshop_type: genAI` is set; covers Explore–Compare–Debrief pattern, non-deterministic exercise design, Workflow Contrast, and classroom management for divergent outputs |
 
 ---
 

@@ -92,11 +92,19 @@ Execute these steps in order after the user confirms the config in Section 2.
 ### Step 1: Read Source Material
 
 - Read `outline/workshop-config.yaml`
+- Extract `event.workshop_type` from the config; store as `workshop_type`.
+  Default to `traditional` if the field is absent or the value is not recognised.
+  If the value is not `traditional` or `genAI`, default to `traditional` and note in
+  `outline/plan.md` under Event Parameters:
+  `⚠ Unrecognised workshop_type value "[value]" — defaulting to traditional`
 - Read the topic inventory at the path in `event.topic_inventory` (default: `outline/topic-inventory.md`)
 - Read `plugin/skills/blooms-verbs.md` — Bloom's Revised Taxonomy verb list
 - Read `plugin/skills/swc-event-orchestrator/episode-brief-schema.md` — output format
 - Read `plugin/skills/swc-event-orchestrator/workshop-config-schema.md` — slug rules and entry requirements vocabulary
 - Read `plugin/skills/carpentries-lesson-design.md` — Carpentries backwards design, concept maps, formative assessment, episode structure rationale, and pacing guidance; apply throughout steps 2–9
+- **If `workshop_type: genAI`:** Read `plugin/skills/genai-teaching-reference.md` in full
+  and apply it throughout steps 6–10. If `workshop_type: traditional` or absent: skip this
+  file entirely — do not read it, do not apply any genAI-specific behaviour.
 
 ### Step 1a: Validate Config Slugs
 
@@ -167,6 +175,15 @@ To determine stability tier, cross-reference the Stability Map in `topic-invento
 **See `plugin/skills/carpentries-lesson-design.md` Section 1 for the full backwards
 design rationale.** Include only episodes whose objectives trace forward to a terminal
 outcome; cut content that is "interesting but not linked" to the workshop goal.
+
+**If `workshop_type: genAI`** (apply in addition to standard backwards design):
+- Terminal outcomes must include output verification and critical evaluation, not just
+  task completion. "Participants will use AI to write X" is not a sufficient terminal
+  outcome. "Participants will use AI to write X AND verify the output is correct using Y
+  method" is. See `genai-teaching-reference.md` Section 6.
+- Every selected episode must have at least one objective at the Evaluate or Analyze
+  level of Bloom's Revised Taxonomy. Check against `plugin/skills/blooms-verbs.md`.
+- If `workshop_type: traditional` or absent: skip genAI backward design criteria entirely.
 
 Establish the workshop goal:
 - If `event.purpose.summary` is present: use it as the goal verbatim
@@ -272,6 +289,10 @@ of episode length.
 **1. Event Parameters**
 - Days, hours/day, audience level, capstone flag
 - Topic inventory path used
+- **If `workshop_type: genAI`:** include the following two lines verbatim:
+  `workshop_type: genAI — exercises use acceptance criteria; see genai-teaching-reference.md Section 2`
+  `Content shelf life: tool-specific details (model names, API endpoints, pricing) should be reviewed before each delivery — see genai-teaching-reference.md Section 5`
+- **If `workshop_type: traditional` or absent:** omit the workshop_type lines entirely.
 
 **2. Entry Requirements**
 - Assumed skills and which episodes were affected (demoted or time-adjusted)
@@ -340,6 +361,18 @@ Valid reason values:
 - Time allocation: apply the pacing guidance in `carpentries-lesson-design.md`
   Section 6; leave a ~5 min buffer within the slot; flag any episode with
   options.exercises < 10 min as under-scoped
+- **If `workshop_type: genAI`** (apply to every episode brief in addition to the above):
+  - `description` must include a sentence stating the acceptance criteria learners will
+    use to evaluate their output (e.g. "Learners verify their function by running it
+    against a test DataFrame with missing values"). See `genai-teaching-reference.md`
+    Section 2.
+  - `options.objectives` must include at least one item at the Evaluate or Analyze level
+    of Bloom's taxonomy (e.g. "Evaluate whether…", "Analyse the difference between…",
+    "Critique a prompt for…"). See `genai-teaching-reference.md` Section 6.
+  - `options.questions` should use the Workflow Contrast pattern: open with the workflow
+    the learner currently uses, then frame the episode as a shift in that workflow. See
+    `genai-teaching-reference.md` Section 7.
+  - If `workshop_type: traditional` or absent: skip these genAI episode brief criteria.
 
 ---
 
