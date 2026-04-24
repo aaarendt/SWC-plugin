@@ -50,6 +50,10 @@ event:
   hours_per_day: 6         # required; scheduled hours per day (including breaks)
   audience: beginner       # required; beginner | intermediate | mixed
   capstone: false          # optional; default false
+  workshop_type: traditional  # optional; traditional (default) | genAI
+                               # genAI = teaching LLM-assisted workflows (prompting, stochastic
+                               # output evaluation, verification). NOT for deterministic AI/ML
+                               # topics such as PyTorch, scikit-learn, or statistical modelling.
   topic_inventory: outline/topic-inventory.md  # optional; default "outline/topic-inventory.md"
   breaks:                  # optional; defaults: morning 30, lunch 60, afternoon 30
     morning: 30            # mid-morning break in minutes
@@ -126,6 +130,7 @@ entry_requirements:
 | `event.hours_per_day` | yes | integer | Scheduled hours per day, including breaks |
 | `event.audience` | yes | enum | `beginner` \| `intermediate` \| `mixed` |
 | `event.capstone` | no | boolean | Default `false` |
+| `event.workshop_type` | no | enum | `traditional` (default) \| `genAI` — see vocabulary below |
 | `event.topic_inventory` | no | path | Default `outline/topic-inventory.md` |
 | `event.breaks.morning` | no | integer (min) | Default `30`; mid-morning break |
 | `event.breaks.lunch` | no | integer (min) | Default `60`; set to `0` automatically if `hours_per_day` ≤ 4 |
@@ -156,6 +161,33 @@ and report the unrecognized term.
 | `jupyter-notebooks` | Can open, run, and edit a Jupyter notebook |
 | `any-ai-tool-experience` | Has used a chat AI interface (ChatGPT, Claude, etc.) at least once |
 | `software-engineering-practices` | Familiar with testing, code review, and dependency management |
+
+---
+
+## workshop_type — Controlled Vocabulary
+
+| Value | Meaning |
+|---|---|
+| `traditional` | Default. Standard SWC lesson: deterministic outputs, canonical solutions, live-coding convergence. Use for all topics where two learners following the same instructions produce the same result. |
+| `genAI` | Workshop teaches LLM-assisted workflows: prompting, navigating stochastic outputs, critically evaluating and verifying AI-generated content. Use ONLY when the subject matter is using LLMs as tools. |
+
+**genAI applies to:** Claude Code workflows, ChatGPT-assisted coding, GitHub Copilot use,
+prompt engineering, AI-assisted data analysis where the learner is prompting a language model.
+
+**genAI does NOT apply to:** PyTorch model training, scikit-learn pipelines, decision tree
+classifiers, statistical modelling, NLP preprocessing, computer vision — even though these
+are "AI" topics. They are deterministic and should use `traditional`.
+
+**Practical test:** "Will two learners following the same steps get the same output?"
+If yes → `traditional`. If no (because an LLM is involved) → `genAI`.
+
+When `workshop_type: genAI` is set, the following skills apply modified behaviour:
+- `swc-event-orchestrator` — reads `plugin/skills/genai-teaching-reference.md`; requires
+  evaluation-level objectives; adds shelf-life note to `outline/plan.md`
+- `swc-episode-review` — modifies Check C2; adds Check C4 (GenAI Output Verification)
+- `swc-instructor-guide` — replaces "Suggested Demonstrations" with Instructor Prompt
+  Playbook; adds Handling Divergent Outputs and Verification Checkpoints per episode;
+  adds AI Tool Access section to Setup and Logistics checklist
 
 ---
 
