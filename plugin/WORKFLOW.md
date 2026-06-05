@@ -1,5 +1,8 @@
 # Workshop Development Workflow
 
+> **New here?** See the [README](../README.md) for installation and setup
+> instructions before running any skills.
+
 This document describes the end-to-end process for using the SWC plugin to design
 and produce a workshop. Follow the stages in order — each stage produces artifacts
 that feed the next.
